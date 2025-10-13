@@ -149,7 +149,7 @@ const Questions = () => {
     }
   }
   const handleSetData = async () => {
-    const status = correct >= 70 ? 'passed' : 'failed'
+    const status = correct >= 75 ? 'passed' : 'failed'
     try {
       const sanitizedName = sanitizeKey(storedName)
       const data: UserData = {
@@ -183,7 +183,7 @@ const Questions = () => {
     )
 
     if (!emailExists) handleSetData()
-    if (correct >= 70 && !isCertificateDownloaded) {
+    if (correct >= 75 && !isCertificateDownloaded) {
       router.push('/dashboard/courses/certificate')
     } else {
       setStatus('error')
@@ -396,7 +396,7 @@ const Questions = () => {
               <p>
                 Score: {correct} / {questions.length}
               </p>
-              {correct >= 70 ? (
+              {correct >= 75 ? (
                 <p>
                   🎉 You passed! Click button below to view your certificate
                 </p>
@@ -407,7 +407,7 @@ const Questions = () => {
               )}
               <p>You have taken this quiz {assessmentCount} times.</p>
               <Button onClick={handleRetake} className='w-full'>
-                {correct >= 70 ? 'View Certificate' : 'Retake Assessment'}
+                {correct >= 75 ? 'View Certificate' : 'Retake Assessment'}
               </Button>
             </motion.div>
           )}
